@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UI/UX Design Service</title>
+  <style>
+    /* Reset and base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      line-height: 1;
+      background: #0b1536;
+      color: #222;
+      padding: 30px 20px;
+    }
+
+    header {
+      background: #0b1536;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    header h1 {
+      font-weight: 300;
+      font-size: 35px;
+      letter-spacing: 3px;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    nav a {
+      color: #97a6ba;
+      text-decoration: none;
+      font-weight: 500;
+      margin: 0 15px;
+      font-size: 1.1rem;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+
+main.service-container {
+  max-width: 1200px; /* reduced from 10000px */
+  margin: 20px auto; /* add center margin */
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 20px 35px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-wrap: wrap;
+  overflow: hidden;
+}
+
+    /*image*/
+    .service-image {
+  flex: 1 1 50%; /* better balance */
+  min-height: auto;
+  max-height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.service-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+}
+    
+
+    /* Right content section */
+.service-content {
+  flex: 1 1 50%;
+  padding: 40px;
+  color: #0b1536;
+}
+
+    .service-content h2 {
+      font-size: 32px;
+      margin-bottom: 10px;
+      color: #0b1536;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .service-content p.description {
+      font-size: 20px;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      color: #535353;
+     font-weight: 200;
+    }
+
+    .service-content h3 {
+      font-size: 20px;
+      margin-bottom: 20px;
+      color: #0b1536;
+      font-weight: 600;
+      border-bottom: 3px solid #6f5ecf;
+      padding-bottom: 3px;
+      width: fit-content;
+    }
+
+    .service-content ul {
+      list-style: disc inside;
+      margin-bottom: 40px;
+      color: #6a6a6a;
+      font-size: 1.1rem;
+      line-height: 1;
+      font-weight: 500;
+    }
+
+    .service-content ul li {
+      margin-bottom: 10px;
+    }
+
+    .service-content p.tools {
+      font-style: italic;
+      color: #888;
+      font-size: 1.05rem;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    /* Apply Button */
+.apply-btn {
+  background: linear-gradient(45deg, #6f5ecf, #9186f7);
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  padding: 14px 40px;
+  border-radius: 40px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: background 0.4s ease;
+  box-shadow: 0 8px 20px rgba(111, 94, 207, 0.6);
+  display: block;
+  margin-top: 20px;
+  letter-spacing: 0.8px;
+}
+    .apply-btn:hover {
+      background: linear-gradient(45deg, #5246b1, #7b6cf4);
+      box-shadow: 0 12px 30px rgba(82, 70, 177, 0.8);
+    }
+
+    /* Form Container */
+    #applyForm {
+      max-width: 700px;
+      margin: 50px auto 0;
+      background: #fff;
+      border-radius: 12px;
+      padding: 35px 45px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+      display: none;
+    }
+
+    #service {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      background-color: #fff;
+      font-size: 20px;
+      color: #333;
+      appearance: none;
+      /* removes default arrow for consistency */
+      background-image: url("data:image/svg+xml;utf8,<svg fill='gray' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 16px 16px;
+    }
+@media (max-width: 768px) {
+  main.service-container {
+    flex-direction: column;
+  }
+
+  .service-image,
+  .service-content {
+    flex: 1 1 100%;
+    padding: 20px;
+  }
+
+  .service-image img {
+    height: auto;
+  }
+
+  .apply-btn {
+    width: 100%;
+  }
+}
+    #applyForm h3 {
+      font-size: 2rem;
+      color: #0b1536;
+      margin-bottom: 30px;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+
+    #applyForm label {
+      font-weight: 700;
+      color: #3e3e3e;
+      display: block;
+      margin: 18px 0 10px;
+      font-size: 1.1rem;
+    }
+
+    #applyForm input,
+    #applyForm textarea {
+      width: 100%;
+      padding: 14px 18px;
+      font-size: 1.1rem;
+      border-radius: 10px;
+      border: 2px solid #d5d5d5;
+      font-family: inherit;
+      color: #222;
+      transition: border-color 0.3s ease;
+    }
+
+    #applyForm input:focus,
+    #applyForm textarea:focus {
+      border-color: #6f5ecf;
+      outline: none;
+      box-shadow: 0 0 8px rgba(111, 94, 207, 0.5);
+    }
+
+    #applyForm textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    #applyForm button[type="submit"] {
+      margin-top: 30px;
+      background: linear-gradient(45deg, #6f5ecf, #9186f7);
+      border: none;
+      color: white;
+      font-size: 1.2rem;
+      font-weight: 700;
+      padding: 16px 55px;
+      border-radius: 40px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(111, 94, 207, 0.6);
+      transition: background 0.3s ease;
+      width: 100%;
+      display: block;
+      letter-spacing: 0.8px;
+    }
+
+    #applyForm button[type="submit"]:hover {
+      background: linear-gradient(45deg, #5246b1, #7b6cf4);
+      box-shadow: 0 12px 30px rgba(82, 70, 177, 0.8);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      main.service-container {
+        flex-direction: column;
+      }
+
+      .service-image {
+        border-radius: 12px 12px 0 0;
+        min-height: 280px;
+      }
+
+      .service-content {
+        padding: 35px 40px 45px;
+      }
+    }
+    </style>
+</head>
+
+<body>
+  <header>
+    <h1>UI/UX Design Services</h1>
+    <nav>
+      <a href="home.html">Home</a> |
+      <a href="home.html#about">About</a> |
+      <a href="home.html#services">Services</a> |
+      <a href="home.html#work">Project</a> |
+      <a href="home.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="service-container" aria-label="UI/UX Design Service Details">
+    <div class="service-image">
+            <img src="service images/uiux.jpg" alt="Project design tools and workflow image" />
+        </div>
+    <div class="service-content">
+      <h2>User-Centered Design</h2>
+      <p class="description">
+        Our UI/UX design services focus on enhancing user satisfaction by improving usability, accessibility, and
+        overall pleasure in interactions between users and products.
+      </p>
+
+      <h3>Key Offerings:</h3>
+      <ul>
+        <li>Wireframing & Prototyping</li>
+        <li>Mobile-first & Responsive Designs</li>
+        <li>User Research & Personas</li>
+        <li>Usability Testing</li>
+      </ul>
+
+      <h3>Tools We Use:</h3>
+      <p class="tools">Figma, Adobe XD, Sketch, InVision, and more.</p>
+
+      <button class="apply-btn" id="applyBtn">Apply for UI/UX Design</button>
+    </div>
+  </main>
+
+  <section id="applyForm" aria-label="Application Form for UI/UX Design Service">
+    <h3>Apply for UI/UX Design Services</h3>
+
+
+    <form id="uiuxForm">
+      <label for="name">Full Name:</label>
+      <input type="text" id="name" name="name" placeholder="Your full name" required />
+
+      <label for="email">Email Address:</label>
+      <input type="email" id="email" name="email" placeholder="Your email address" required />
+
+      <label for="phone">Phone Number:</label>
+      <input type="tel" id="phone" name="phone" placeholder="Your phone number" />
+
+      <label for="service">Service Required:</label>
+      <select id="service" name="service" required>
+        <option value="">-- Select a service --</option>
+        <option value="portfolio">Portfolio Website</option>
+        <option value="ecommerce">E-Commerce Website</option>
+        <option value="webapp">Web App Development</option>
+        <option value="bugfix">Bug Fixing / Maintenance</option>
+        <option value="other">Other</option>
+      </select>
+
+      <label for="budget">Budget Range:</label>
+      <input type="text" id="budget" name="budget" placeholder="e.g., $200 - $500" />
+
+      <label for="deadline">Preferred Deadline:</label>
+      <input type="date" id="deadline" name="deadline" />
+
+      <label for="project">Project Description:</label>
+      <textarea id="project" name="project" placeholder="Briefly describe your project" required></textarea>
+
+      <button type="submit">Submit Application</button>
+    </form>
+
+  </section>
+
+  <script>
+    const applyBtn = document.getElementById('applyBtn');
+    const applyForm = document.getElementById('applyForm');
+
+    applyBtn.addEventListener('click', () => {
+      if (applyForm.style.display === 'block') {
+        applyForm.style.display = 'none';
+        applyBtn.textContent = 'Apply for UI/UX Design';
+      } else {
+        applyForm.style.display = 'block';
+        applyBtn.textContent = 'Close Application Form';
+        applyForm.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+
+    // Example submit handler
+    document.getElementById('uiuxForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Thank you for applying! We will get back to you soon.');
+      e.target.reset();
+      applyForm.style.display = 'none';
+      applyBtn.textContent = 'Apply for UI/UX Design';
+    });
+  </script>
+</body>
+
+</html>
